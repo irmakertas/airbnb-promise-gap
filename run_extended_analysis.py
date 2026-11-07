@@ -23,7 +23,12 @@ from scipy.stats import spearmanr
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "project" else SCRIPT_DIR
-OUTPUT = ROOT / "project" / "analysis_outputs"
+# The GitHub layout keeps analysis_outputs/ at the repository root; the original
+# delivery archive kept it under project/. Support both layouts.
+OUTPUT = next(
+    (path for path in (ROOT / "analysis_outputs", ROOT / "project" / "analysis_outputs") if path.exists()),
+    ROOT / "analysis_outputs",
+)
 LISTING_FILE = OUTPUT / "listing_level_analysis_2000.csv"
 FIRST_PROMISES = ROOT / "results" / "batches" / "qwen35_4b_1000" / "promises_all_1000_corrected.csv"
 NEXT_BATCHES = ROOT / "results" / "batches" / "qwen35_4b_next"

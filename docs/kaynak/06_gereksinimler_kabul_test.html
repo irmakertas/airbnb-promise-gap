@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gereksinimler, Kabul Kriterleri ve Test Planı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Gereksinimler, Kabul Kriterleri ve Test Planı</h1>
+<p class="subtitle">Airbnb Promise Gap · Sürüm 2.0 · 7 Kasım 2026 (test sonuçları, izlenebilirlik ve yeni gereksinimler eklendi)</p>
+
+<h2>1. Fonksiyonel gereksinimler</h2>
+<p class="small">"Kaynak" sütunu, gereksinimin karşıladığı müşteri gereksinimini (<code>02_musteri_gereksinim_raporu</code>) gösterir. <span class="id">FR-14</span> ve <span class="id">FR-15</span> bu sürümde eklenmiştir.</p>
+<table>
+<thead><tr><th style="width:8%">ID</th><th>Gereksinim</th><th style="width:11%">Kaynak</th><th style="width:22%">Doğrulama yöntemi</th></tr></thead>
+<tbody>
+<tr><td><span class="id">FR-01</span></td><td>Açıklaması dolu ve en az 10 yorumu olan ilanlar seçilmelidir.</td><td><span class="id">MR-02</span>, <span class="id">MR-03</span></td><td>Veri sayımı · <span class="id">TC-01</span>, <span class="id">TC-02</span></td></tr>
+<tr><td><span class="id">FR-02</span></td><td>Boş yorum metinleri analiz girdisinden çıkarılmalıdır.</td><td><span class="id">MR-03</span></td><td>Null/empty kontrolü · <span class="id">TC-03</span></td></tr>
+<tr><td><span class="id">FR-03</span></td><td>Örneklem seed, batch index ve exclude ID listesiyle yeniden üretilebilmelidir.</td><td><span class="id">MR-04</span>, <span class="id">MR-10</span></td><td>ID listesi karşılaştırması · <span class="id">TC-04</span>, <span class="id">TC-05</span>, <span class="id">TC-21</span></td></tr>
+<tr><td><span class="id">FR-04</span></td><td>Her ilan için en fazla beş yorum seçilmelidir.</td><td><span class="id">MR-01</span></td><td><code>selected_inputs.json</code> · <span class="id">TC-06</span></td></tr>
+<tr><td><span class="id">FR-05</span></td><td>LLM her ilan için en fazla dört vaat üretmelidir.</td><td><span class="id">MR-01</span>, <span class="id">MR-06</span></td><td>Promise satır sayısı · <span class="id">TC-22</span></td></tr>
+<tr><td><span class="id">FR-06</span></td><td>Yanıt strict JSON Schema ile doğrulanmalıdır.</td><td><span class="id">MR-01</span></td><td><code>calls.csv</code> · <span class="id">TC-07</span>, <span class="id">TC-08</span>, <span class="id">TC-09</span>, <span class="id">TC-23</span></td></tr>
+<tr><td><span class="id">FR-07</span></td><td>Alıntı ve review ID'leri seçilmiş kaynaklarla doğrulanmalıdır.</td><td><span class="id">MR-05</span></td><td>Evidence validator · <span class="id">TC-10</span>…<span class="id">TC-13</span></td></tr>
+<tr><td><span class="id">FR-08</span></td><td>Ham model cevabı ve onarılmış değerler ayrı saklanmalıdır.</td><td><span class="id">MR-04</span>, <span class="id">MR-05</span></td><td>CSV alan kontrolü · <span class="id">TC-11</span>, <span class="id">TC-13</span></td></tr>
+<tr><td><span class="id">FR-09</span></td><td>İşlem kesilirse checkpoint üzerinden devam edilebilmelidir.</td><td><span class="id">MR-11</span></td><td>Kesinti testi · <span class="id">TC-16</span></td></tr>
+<tr><td><span class="id">FR-10</span></td><td>Promise kayıtları ilan düzeyinde tek satıra toplulaştırılmalıdır.</td><td><span class="id">MR-06</span></td><td>Unique listing ID testi · <span class="id">TC-15</span>, <span class="id">TC-17</span></td></tr>
+<tr><td><span class="id">FR-11</span></td><td>Rating modele verilmemeli, sonradan istatistiksel veriyle eşleştirilmelidir.</td><td><span class="id">MR-07</span></td><td>Girdi incelemesi · <span class="id">TC-18</span></td></tr>
+<tr><td><span class="id">FR-12</span></td><td>İnsan denetimi üç ayrı kalite boyutunu ölçmelidir.</td><td><span class="id">MR-08</span></td><td>Audit formu · <span class="id">TC-20</span></td></tr>
+<tr><td><span class="id">FR-13</span></td><td>Raporlarda örneklem, payda, filtre ve sınırlılık belirtilmelidir.</td><td><span class="id">MR-13</span>, <span class="id">MR-15</span></td><td>Rapor kontrolü · <span class="id">TC-28</span></td></tr>
+<tr><td><span class="id">FR-14</span></td><td>Sonuçlar filtrelenebilir, etkileşimli bir HTML dashboard'da sunulmalı; KPI'lar analiz çıktılarıyla tutarlı olmalıdır.</td><td><span class="id">MR-12</span></td><td>Dashboard kontrolü · <span class="id">TC-27</span></td></tr>
+<tr><td><span class="id">FR-15</span></td><td>Puan ilişkisi, kontrol değişkenli HC3-robust OLS ile yedi puan için kurulmalı; seyrek kategoriler birleştirilmeli ve Holm düzeltmesi uygulanmalıdır.</td><td><span class="id">MR-09</span></td><td>Regresyon çıktısı · <span class="id">TC-19</span>, <span class="id">TC-24</span>…<span class="id">TC-26</span></td></tr>
+</tbody>
+</table>
+
+<h2>2. Fonksiyonel olmayan gereksinimler</h2>
+<table>
+<thead><tr><th style="width:9%">ID</th><th style="width:17%">Nitelik</th><th>Gereksinim</th><th style="width:24%">Doğrulama</th></tr></thead>
+<tbody>
+<tr><td><span class="id">NFR-01</span></td><td>Güvenilirlik</td><td>API, JSON, şema ve kanıt hataları görünür olmalıdır.</td><td><code>calls.csv</code> hata alanları · <span class="id">TC-08</span>, <span class="id">TC-12</span></td></tr>
+<tr><td><span class="id">NFR-02</span></td><td>Tekrarlanabilirlik</td><td>Seed, model, prompt sürümü, retrieval kuralı ve run config saklanmalıdır.</td><td><code>run_config.json</code> · <span class="id">TC-04</span>, <span class="id">TC-21</span></td></tr>
+<tr><td><span class="id">NFR-03</span></td><td>İzlenebilirlik</td><td>Her vaat, ilan ve review kimliğine kadar takip edilebilmelidir.</td><td><span class="id">TC-13</span></td></tr>
+<tr><td><span class="id">NFR-04</span></td><td>Gizlilik</td><td>Gereksiz reviewer kimlikleri ve gizli API anahtarları rapora eklenmemelidir; model yerel çalışmalıdır.</td><td>Kod/rapor incelemesi</td></tr>
+<tr><td><span class="id">NFR-05</span></td><td>Performans</td><td>Checkpoint ve batch işleme bellek kullanımını kontrol altında tutmalıdır (100 ilanlık batch, 50.000 satırlık okuma parçaları).</td><td>Kod incelemesi · <span class="id">TC-16</span></td></tr>
+<tr><td><span class="id">NFR-06</span></td><td>Yorumlanabilirlik</td><td>Dashboard metrikleri formülleri ve paydalarıyla açıklanmalıdır.</td><td><span class="id">TC-27</span></td></tr>
+</tbody>
+</table>
+
+<h2>3. Kabul kriterleri</h2>
+<table>
+<thead><tr><th style="width:8%">ID</th><th>Kabul kriteri</th><th style="width:10%">FR</th><th style="width:10%">Test</th><th style="width:28%">Kanıt / durum</th></tr></thead>
+<tbody>
+<tr><td><span class="id">AC-01</span></td><td>Uygun ilan koşulları uygulanır.</td><td><span class="id">FR-01</span></td><td><span class="id">TC-01</span>, 02</td><td><span class="pass">Kabul</span> — birim testi; ham veri depoda yok</td></tr>
+<tr><td><span class="id">AC-02</span></td><td>Aynı seed ve ayar aynı örneklemi üretir.</td><td><span class="id">FR-03</span></td><td><span class="id">TC-04</span></td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-03</span></td><td>İki ana set arasında ID kesişimi sıfırdır.</td><td><span class="id">FR-03</span></td><td><span class="id">TC-21</span></td><td><span class="pass">Kabul</span> — 1.000 + 1.000, kesişim 0</td></tr>
+<tr><td><span class="id">AC-04</span></td><td>Her ilan için en fazla 5 review kullanılır.</td><td><span class="id">FR-04</span></td><td><span class="id">TC-06</span></td><td><span class="pass">Kabul</span> — tüm batch girdileri</td></tr>
+<tr><td><span class="id">AC-05</span></td><td>Strict şema kontrolü yapılır.</td><td><span class="id">FR-06</span></td><td><span class="id">TC-07</span>, 08, 23</td><td><span class="pass">Kabul</span> — 1.000/1.000 şema-geçerli</td></tr>
+<tr><td><span class="id">AC-06</span></td><td>Dört izinli etiket dışında değer kabul edilmez.</td><td><span class="id">FR-06</span></td><td><span class="id">TC-09</span>, 22</td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-07</span></td><td>Alıntı kaynağı kontrol edilir.</td><td><span class="id">FR-07</span></td><td><span class="id">TC-10</span>, 11, 12</td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-08</span></td><td>Yanlış ID hizalaması işaretlenir.</td><td><span class="id">FR-07</span></td><td><span class="id">TC-13</span></td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-09</span></td><td>Checkpoint ile devam sağlanır.</td><td><span class="id">FR-09</span></td><td><span class="id">TC-16</span></td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-10</span></td><td>İlan düzeyi tabloda tekil ID bulunur.</td><td><span class="id">FR-10</span></td><td><span class="id">TC-17</span></td><td><span class="pass">Kabul</span> — 2.000 satır, tekrar yok</td></tr>
+<tr><td><span class="id">AC-11</span></td><td>Insufficient evidence negatif sayılmaz.</td><td><span class="id">FR-10</span></td><td><span class="id">TC-14</span>, 15</td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-12</span></td><td>Rating LLM girdisine verilmez.</td><td><span class="id">FR-11</span></td><td><span class="id">TC-18</span></td><td><span class="pass">Kabul</span></td></tr>
+<tr><td><span class="id">AC-13</span></td><td>Ana sonuçlarda payda ve örneklem açıklanır.</td><td><span class="id">FR-13</span></td><td><span class="id">TC-28</span></td><td><span class="pass">Kabul</span> — 01 ve 08 raporları</td></tr>
+<tr><td><span class="id">AC-14</span></td><td>İnsan audit alanları doldurulup raporlanır.</td><td><span class="id">FR-12</span></td><td><span class="id">TC-20</span></td><td><span class="pass">Kabul</span> — 100/100; üç boyut</td></tr>
+<tr><td><span class="id">AC-15</span></td><td>Başarısız/placeholder kayıtlar ayrıştırılır.</td><td><span class="id">FR-13</span></td><td><span class="id">TC-28</span></td><td><span class="pass">Kabul</span> — 72 placeholder, 19 eksik ilan</td></tr>
+<tr><td><span class="id">AC-16</span></td><td>Dashboard çalışır ve doğrulanmış metrik gösterir.</td><td><span class="id">FR-14</span></td><td><span class="id">TC-27</span></td><td><span class="pass">Kabul</span> — KPI'lar analiz çıktısıyla aynı</td></tr>
+<tr><td><span class="id">AC-17</span></td><td>HC3 modelinde seyrek kategorilerden kaynaklı kaldıraç sorunu engellenir.</td><td><span class="id">FR-15</span></td><td><span class="id">TC-19</span>, 24</td><td><span class="pass">Kabul</span> — maks. kaldıraç 0,080</td></tr>
+<tr><td><span class="id">AC-18</span></td><td>Regresyon tasarım matrisi tam rank olmalıdır.</td><td><span class="id">FR-15</span></td><td><span class="id">TC-24</span></td><td><span class="pass">Kabul</span> — 24/24</td></tr>
+<tr><td><span class="id">AC-19</span></td><td>Alt puan modellerinde çoklu test düzeltmesi raporlanmalıdır.</td><td><span class="id">FR-15</span></td><td><span class="id">TC-25</span></td><td><span class="pass">Kabul</span> — Holm</td></tr>
+<tr><td><span class="id">AC-20</span></td><td>Kanıt-geçerli alternatif negatif payı hesaplanmalıdır.</td><td><span class="id">FR-15</span></td><td><span class="id">TC-26</span></td><td><span class="pass">Kabul</span> — 1.967 ilan, katsayı −0,254</td></tr>
+</tbody>
+</table>
+
+<h2 class="break">4. Test senaryoları ve sonuçları</h2>
+<p>Tüm senaryolar <code>tests/test_acceptance.py</code> dosyasında otomatik test olarak yazılmıştır. <b>B</b> = birim testi (sentetik veriyle kodu çalıştırır, LM Studio ve ham veri gerekmez), <b>A</b> = artefakt testi (depodaki gerçek çıktı dosyalarını denetler).</p>
+<table class="small">
+<thead><tr><th style="width:7%">Test</th><th style="width:5%">Tür</th><th style="width:10%">FR / AC</th><th style="width:25%">Senaryo ve adımlar</th><th style="width:19%">Beklenen sonuç</th><th style="width:25%">Gerçekleşen sonuç</th><th style="width:9%">Durum</th></tr></thead>
+<tbody>
+<tr><td><span class="id">TC-01</span></td><td>B</td><td><span class="id">FR-01</span><br><span class="id">AC-01</span></td><td>Biri boş açıklamalı 2 ilanla <code>prepare_data.py</code> çalıştırılır.</td><td>Boş açıklamalı ilan uygun listeye girmez.</td><td>Yalnızca açıklamalı ilan seçildi.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-02</span></td><td>B</td><td><span class="id">FR-01</span><br><span class="id">AC-01</span></td><td>9, 10 ve 25 yorumlu ilanlarla <code>prepare_data.py</code> çalıştırılır.</td><td>9 yorumlu ilan elenir.</td><td>10 ve 25 yorumlu ilanlar seçildi.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-03</span></td><td>B</td><td><span class="id">FR-02</span></td><td>Her ilanda bir yorumu boş sentetik veriyle örneklem alınır.</td><td>Boş yorum LLM girdisine eklenmez.</td><td>Seçilen tüm yorumlar dolu.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-04</span></td><td>B</td><td><span class="id">FR-03</span><br><span class="id">AC-02</span></td><td>Aynı seed ve batch index ile örneklem iki kez üretilir.</td><td>Aynı ID listesi ve girdiler.</td><td>İki çıktı birebir aynı.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-05</span></td><td>B</td><td><span class="id">FR-03</span></td><td>15 ilan exclude listesine konup örneklem alınır.</td><td>Dışlanan ID'ler örneklemde yok.</td><td>Kesişim boş.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-06</span></td><td>B+A</td><td><span class="id">FR-04</span><br><span class="id">AC-04</span></td><td>9 yorumlu ilanlarla örneklem alınır; ayrıca tüm saklı <code>selected_inputs.json</code> dosyaları taranır.</td><td>İlan başına en fazla 5 yorum.</td><td>Sentetik: 5; saklı batch'lerde en fazla 5.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-07</span></td><td>B</td><td><span class="id">FR-06</span><br><span class="id">AC-05</span></td><td>Sahte API geçerli JSON döndürür; <code>run_one</code> çağrılır.</td><td>Çağrı geçerli işaretlenir.</td><td><code>json_valid</code> ve <code>schema_valid</code> True.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-08</span></td><td>B</td><td><span class="id">FR-06</span><br><span class="id">AC-05</span></td><td>Sahte API yarım JSON döndürür.</td><td>Başarısız olarak kaydedilir.</td><td>Geçersiz, <code>parse_error</code> dolu, vaat satırı yok.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-09</span></td><td>B</td><td><span class="id">FR-06</span><br><span class="id">AC-06</span></td><td>Etiketi "great" olan vaat doğrulanır; şema enum'u kontrol edilir.</td><td>Etiket geçersiz sayılır.</td><td><code>label_valid=False</code>; enum = 4 izinli etiket, strict=True.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-10</span></td><td>B</td><td><span class="id">FR-07</span><br><span class="id">AC-07</span></td><td>Yorumda birebir geçen alıntı doğru ID ile verilir.</td><td>Exact eşleşme.</td><td><code>exact</code>, <code>evidence_valid=True</code>.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-11</span></td><td>B</td><td><span class="id">FR-07</span>, <span class="id">FR-08</span></td><td>Büyük/küçük harf ve noktalama farkı olan alıntı verilir.</td><td>Normalize eşleşme; kaynak metin ve ham değer ayrı saklanır.</td><td><code>normalized</code>; kaynak alt dize ve ham alıntı ayrı.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-12</span></td><td>B</td><td><span class="id">FR-07</span><br><span class="id">AC-07</span></td><td>Yorumlarda olmayan alıntı verilir.</td><td>Kanıt geçersiz/doğrulanamamış.</td><td><code>unverified</code>, <code>evidence_valid=False</code>.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-13</span></td><td>B</td><td><span class="id">FR-07</span><br><span class="id">AC-08</span></td><td>r1'deki alıntı r2 ID'siyle verilir.</td><td>Hizalama başarısız işaretlenir.</td><td><code>citation_alignment_valid=False</code>; doğru ID r1 ayrıca saklandı.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-14</span></td><td>B</td><td><span class="id">FR-05</span><br><span class="id">AC-11</span></td><td>Prompt metni ve kanıtsız <i>insufficient_evidence</i> vaadi incelenir.</td><td>Sessizlikten otomatik negative üretilmez.</td><td>Prompt kuralı mevcut; etiket korunur.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-15</span></td><td>A</td><td><span class="id">FR-10</span><br><span class="id">AC-11</span></td><td>1.981 ilanda oran <code>neg/(pos+neg+mix)</code> ile yeniden hesaplanır.</td><td>Insufficient evidence paydaya girmez.</td><td>Tüm ilanlarda birebir aynı.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-16</span></td><td>B</td><td><span class="id">FR-09</span><br><span class="id">AC-09</span></td><td>2 sonuç checkpoint'e yazılır, ana JSON yarım bırakılır, yeniden yüklenir.</td><td>Kaydedilen ilanlar atlanır.</td><td>A ve B tamamlanmış olarak yüklendi.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-17</span></td><td>A</td><td><span class="id">FR-10</span><br><span class="id">AC-10</span></td><td><code>listing_level_analysis_2000.csv</code> incelenir.</td><td>İlan başına tek satır.</td><td>2.000 satır, tekil; 1.981 tamamlanmış.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-18</span></td><td>B+A</td><td><span class="id">FR-11</span><br><span class="id">AC-12</span></td><td>Girdiye rating eklenip API'ye giden istek incelenir; saklı girdiler taranır.</td><td>Rating prompt'ta bulunmaz.</td><td>İstekte ve saklı girdilerde rating yok.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-19</span></td><td>B</td><td><span class="id">FR-15</span><br><span class="id">AC-17</span></td><td>25/19/3 gözlemli kategorilerle <code>pool_rare</code> çağrılır.</td><td>20'den az gözlemli seviyeler birleştirilir.</td><td>B ve C "Other (&lt;20)" oldu.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-20</span></td><td>A</td><td><span class="id">FR-12</span><br><span class="id">AC-14</span></td><td><code>human_audit_100_coding.csv</code> incelenir.</td><td>Üç boyut ayrı ve izinli değerlerle dolu.</td><td>100/100; 32 complete, 76 all_agree, 68 all_supported.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-21</span></td><td>A</td><td><span class="id">FR-03</span><br><span class="id">AC-03</span></td><td>İki ana setin <code>run_config.json</code> ID listeleri karşılaştırılır.</td><td>Kesişim sıfır.</td><td>1.000 + 1.000, kesişim 0.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-22</span></td><td>A</td><td><span class="id">FR-05</span><br><span class="id">AC-06</span></td><td>Analizdeki tüm vaat satırları incelenir.</td><td>İlan başına ≤ 4 vaat; yalnızca izinli etiketler.</td><td>7.907 satır; maks. 4; etiketler izinli.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-23</span></td><td>A</td><td><span class="id">FR-06</span><br><span class="id">AC-05</span></td><td>İlk setin düzeltilmiş <code>calls</code> dosyası incelenir.</td><td>Şema geçerliliği ≥ %98.</td><td>1.000/1.000.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-24</span></td><td>A</td><td><span class="id">FR-15</span><br><span class="id">AC-17</span>, 18</td><td>Regresyon özet tablosu incelenir.</td><td>Tam rank, kaldıraç &lt; 1.</td><td>14 modelde 24/24; maks. kaldıraç 0,080.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-25</span></td><td>B+A</td><td><span class="id">FR-15</span><br><span class="id">AC-19</span></td><td>Bilinen girdiyle <code>holm_adjust</code> çağrılır; çıktıda düzeltilmiş p ≥ ham p kontrol edilir.</td><td>Doğru Holm değerleri.</td><td>Beklenen değerler üretildi.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-26</span></td><td>A</td><td><span class="id">FR-15</span><br><span class="id">AC-20</span></td><td>Ana ve duyarlılık modeli depodaki veriden yeniden kurulur.</td><td>Raporlanan katsayılar yeniden üretilir.</td><td>n=1.981, β=−0,302; n=1.967, β=−0,254.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-27</span></td><td>A</td><td><span class="id">FR-14</span><br><span class="id">AC-16</span></td><td>Dashboard HTML'i ve <code>analysis_summary.csv</code> karşılaştırılır.</td><td>KPI'lar analiz çıktısıyla tutarlı.</td><td>1.981, 7.907 ve 2.000 değerleri aynı.</td><td class="pass">Geçti</td></tr>
+<tr><td><span class="id">TC-28</span></td><td>A</td><td><span class="id">FR-13</span><br><span class="id">AC-13</span>, 15</td><td>Özet metrikler incelenir.</td><td>Placeholder ve eksik ilanlar ayrı raporlanır.</td><td>7.979 − 72 = 7.907; 19 eksik ilan.</td><td class="pass">Geçti</td></tr>
+</tbody>
+</table>
+
+<h3>Test çalıştırma özeti</h3>
+<table class="kv">
+<tbody>
+<tr><th>Tarih</th><td>7 Kasım 2026</td></tr>
+<tr><th>Komut</th><td><code>python -m pytest tests -v</code></td></tr>
+<tr><th>Ortam</th><td>Windows 11, Python 3.14.0, pandas 3.1.1, numpy 2.5.4, scipy 1.18.1, pytest 9.2.0</td></tr>
+<tr><th>Sonuç</th><td><span class="pass">29 test, 29 geçti, 0 kaldı</span> (<span class="id">TC-01</span>…<span class="id">TC-28</span>; <span class="id">TC-06</span> iki ayrı test olarak çalışır)</td></tr>
+<tr><th>Kapsam dışı</th><td>Gerçek LM Studio çağrısı (sahte API ile test edildi) ve ham Inside Airbnb dosyalarıyla uçtan uca veri hazırlama (sentetik veriyle test edildi).</td></tr>
+</tbody>
+</table>
+
+<h2>5. İzlenebilirlik matrisi</h2>
+<table class="small">
+<thead><tr><th style="width:10%">FR</th><th style="width:16%">MR</th><th style="width:22%">AC</th><th>TC</th></tr></thead>
+<tbody>
+<tr><td><span class="id">FR-01</span></td><td><span class="id">MR-02</span>, <span class="id">MR-03</span></td><td><span class="id">AC-01</span></td><td><span class="id">TC-01</span>, <span class="id">TC-02</span></td></tr>
+<tr><td><span class="id">FR-02</span></td><td><span class="id">MR-03</span></td><td><span class="id">AC-01</span></td><td><span class="id">TC-03</span></td></tr>
+<tr><td><span class="id">FR-03</span></td><td><span class="id">MR-04</span>, <span class="id">MR-10</span></td><td><span class="id">AC-02</span>, <span class="id">AC-03</span></td><td><span class="id">TC-04</span>, <span class="id">TC-05</span>, <span class="id">TC-21</span></td></tr>
+<tr><td><span class="id">FR-04</span></td><td><span class="id">MR-01</span></td><td><span class="id">AC-04</span></td><td><span class="id">TC-06</span></td></tr>
+<tr><td><span class="id">FR-05</span></td><td><span class="id">MR-01</span>, <span class="id">MR-06</span></td><td><span class="id">AC-06</span>, <span class="id">AC-11</span></td><td><span class="id">TC-14</span>, <span class="id">TC-22</span></td></tr>
+<tr><td><span class="id">FR-06</span></td><td><span class="id">MR-01</span></td><td><span class="id">AC-05</span>, <span class="id">AC-06</span></td><td><span class="id">TC-07</span>, <span class="id">TC-08</span>, <span class="id">TC-09</span>, <span class="id">TC-23</span></td></tr>
+<tr><td><span class="id">FR-07</span></td><td><span class="id">MR-05</span></td><td><span class="id">AC-07</span>, <span class="id">AC-08</span></td><td><span class="id">TC-10</span>, <span class="id">TC-11</span>, <span class="id">TC-12</span>, <span class="id">TC-13</span></td></tr>
+<tr><td><span class="id">FR-08</span></td><td><span class="id">MR-04</span>, <span class="id">MR-05</span></td><td><span class="id">AC-07</span></td><td><span class="id">TC-11</span>, <span class="id">TC-13</span></td></tr>
+<tr><td><span class="id">FR-09</span></td><td><span class="id">MR-11</span></td><td><span class="id">AC-09</span></td><td><span class="id">TC-16</span></td></tr>
+<tr><td><span class="id">FR-10</span></td><td><span class="id">MR-06</span></td><td><span class="id">AC-10</span>, <span class="id">AC-11</span></td><td><span class="id">TC-15</span>, <span class="id">TC-17</span></td></tr>
+<tr><td><span class="id">FR-11</span></td><td><span class="id">MR-07</span></td><td><span class="id">AC-12</span></td><td><span class="id">TC-18</span></td></tr>
+<tr><td><span class="id">FR-12</span></td><td><span class="id">MR-08</span></td><td><span class="id">AC-14</span></td><td><span class="id">TC-20</span></td></tr>
+<tr><td><span class="id">FR-13</span></td><td><span class="id">MR-13</span>, <span class="id">MR-15</span></td><td><span class="id">AC-13</span>, <span class="id">AC-15</span></td><td><span class="id">TC-28</span></td></tr>
+<tr><td><span class="id">FR-14</span></td><td><span class="id">MR-12</span></td><td><span class="id">AC-16</span></td><td><span class="id">TC-27</span></td></tr>
+<tr><td><span class="id">FR-15</span></td><td><span class="id">MR-09</span></td><td><span class="id">AC-17</span>, <span class="id">AC-18</span>, <span class="id">AC-19</span>, <span class="id">AC-20</span></td><td><span class="id">TC-19</span>, <span class="id">TC-24</span>, <span class="id">TC-25</span>, <span class="id">TC-26</span></td></tr>
+</tbody>
+</table>
+
+<h2>6. İnceleme sırasında bulunan sorunlar</h2>
+<table class="small">
+<thead><tr><th style="width:5%">#</th><th>Bulgu</th><th style="width:34%">Durum</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>run_extended_analysis.py</code> çıktı klasörünü <code>project/analysis_outputs</code> olarak arıyordu; GitHub deposunda bu klasör kök dizindedir, betik bu düzende çalışmıyordu.</td><td><span class="pass">Düzeltildi</span> — iki düzen de destekleniyor.</td></tr>
+<tr><td>2</td><td>README, var olmayan <code>project/dashboard_2000.html</code> ve <code>project/documentation/…</code> yollarına bağlantı veriyordu; rapor belgeleri depoda yoktu.</td><td><span class="pass">Düzeltildi</span> — belgeler <code>docs/</code> altına eklendi, bağlantılar güncellendi.</td></tr>
+<tr><td>3</td><td>İlan düzeyi toplulaştırma, <code>analysis_summary.csv</code>, 08 detaylı analiz raporu ve dashboard'u üreten betikler depoda yok; bu çıktılar yeniden üretilemiyor.</td><td><span class="warn">Açık</span> — betikler ekip bilgisayarındaysa depoya eklenmeli.</td></tr>
+<tr><td>4</td><td><code>qwen35_4b_1000_sample_02</code> klasöründeki ek 1.000 ilanlık örneklem analizde kullanılmıyor ve ikinci ana setle 103 ilan ortak.</td><td><span class="pass">Düzeltildi</span> — README'ye not eklendi.</td></tr>
+<tr><td>5</td><td><code>DATA_SNAPSHOT_MANIFEST.md</code> hem "SHA-256 henüz hesaplanmadı" diyor hem de sonunda iki SHA-256 değeri veriyor.</td><td><span class="pass">Düzeltildi</span> — tek tabloda birleştirildi.</td></tr>
+<tr><td>6</td><td>Önceki sürümde iki ayrı bölüm "5." olarak numaralanmıştı.</td><td><span class="pass">Düzeltildi</span></td></tr>
+</tbody>
+</table>
+
+<h2>7. Kalan iyileştirme / teslim öncesi işler</h2>
+<ul>
+<li>En az 20–30 audit ilanını iki bağımsız kodlayıcıyla yeniden kodlayıp Cohen kappa hesaplamak.</li>
+<li>İkinci 1.000 ilanlık setten ayrıca tabakalı audit örneği seçmek.</li>
+<li>Bulgu 3'teki eksik betikleri depoya eklemek.</li>
+<li>Dashboard KPI'larını son teslimde analiz CSV'leriyle tekrar çapraz kontrol etmek (otomatik: <span class="id">TC-27</span>).</li>
+</ul>
+
+</body>
+</html>

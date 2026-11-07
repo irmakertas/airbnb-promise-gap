@@ -1,0 +1,35 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-left { content: "Airbnb Promise Gap | Proje Dokümantasyonu"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #7a8594; }
+  @bottom-right { content: "Sayfa " counter(page); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #7a8594; }
+}
+* { box-sizing: border-box; }
+body { font: 10pt/1.45 "Segoe UI", "DejaVu Sans", Arial, sans-serif; color: #1d2733; margin: 0; background: #fff; }
+h1 { text-align: center; color: #1f3a5f; font-size: 21pt; margin: 4mm 0 2mm; }
+.subtitle { text-align: center; color: #5a6675; margin: 0 0 6mm; font-size: 9.5pt; }
+h2 { color: #1f4e79; font-size: 13.5pt; margin: 6mm 0 2.5mm; break-after: avoid; }
+h3 { color: #1f4e79; font-size: 11pt; margin: 4mm 0 2mm; break-after: avoid; }
+p { margin: 1.5mm 0 2.5mm; }
+ul, ol { margin: 1mm 0 3mm; padding-left: 6mm; }
+li { margin: 0.6mm 0; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; }
+th { background: #dbe9f6; color: #1d2733; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #b9cde2; padding: 1.6mm 2mm; vertical-align: top; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #f2f5f9; padding: 0 1mm; border-radius: 2px; }
+.pass { color: #1b7a3a; font-weight: 700; }
+.warn { color: #9a5b00; font-weight: 700; }
+.fail { color: #b3261e; font-weight: 700; }
+.note { border-left: 3px solid #1f4e79; background: #f3f7fb; padding: 2mm 3mm; margin: 2mm 0 4mm; }
+.figure { text-align: center; margin: 3mm 0 4mm; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; }
+.caption { font-size: 8.8pt; color: #5a6675; margin-top: 1mm; }
+.uc { break-inside: avoid; }
+.uc th { width: 26%; }
+.kv th { width: 30%; }
+.small { font-size: 8.4pt; }
+.break { break-before: page; }
+.sign td { height: 12mm; }
+.id { white-space: nowrap; }

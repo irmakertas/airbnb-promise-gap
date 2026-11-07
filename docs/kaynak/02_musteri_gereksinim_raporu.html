@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Müşteri Gereksinim Raporu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Müşteri Gereksinim Raporu</h1>
+<p class="subtitle">Airbnb Promise Gap · Sürüm 1.0 · 7 Kasım 2026</p>
+
+<h2>1. Belgenin amacı ve kapsamı</h2>
+<p>Bu belge, Airbnb Promise Gap projesinden beklenen çıktıları <b>müşteri / paydaş bakış açısıyla</b> tanımlar. Teknik (fonksiyonel) gereksinimler <code>06_gereksinimler_kabul_test</code> belgesindedir. Bu belgedeki her müşteri gereksinimi (MR) o belgedeki fonksiyonel gereksinimlere (FR), kabul kriterlerine (AC) ve test senaryolarına (TC) bağlanmıştır (bkz. Bölüm 8).</p>
+<p>Gereksinimler; projenin araştırma amacı, ders değerlendirme beklentileri ve proje sürecinde alınan tasarım kararları esas alınarak derlenmiştir. Müşteriyle (ders yürütücüsü/değerlendirici) yapılmış görüşme veya e-posta kayıtları varsa Ek-A olarak eklenmelidir.</p>
+
+<h2>2. Paydaşlar ve müşteri profili</h2>
+<table>
+<thead><tr><th style="width:22%">Paydaş</th><th style="width:16%">Rol</th><th>Beklenti / ilgi alanı</th></tr></thead>
+<tbody>
+<tr><td>Ders yürütücüsü / değerlendirici</td><td>Müşteri (proje sahibi)</td><td>Yöntemsel olarak savunulabilir, tekrarlanabilir ve sınırlılıkları açıkça belirtilmiş bir araştırma; gereksinim, test ve kabul belgeleriyle desteklenmiş teslim.</td></tr>
+<tr><td>Araştırma ekibi</td><td>Geliştirici / analist</td><td>Veri hazırlama, LLM çalıştırma, doğrulama, analiz ve raporlamanın tek bir izlenebilir hatta yapılması.</td></tr>
+<tr><td>Dashboard kullanıcısı (araştırmacı, platform/turizm analisti)</td><td>Son kullanıcı</td><td>Vaat kategorileri, etiket oranları ve puan ilişkisini filtreleyerek inceleyebilmek; metriklerin formül ve paydalarını görebilmek.</td></tr>
+<tr><td>Inside Airbnb</td><td>Veri sağlayıcı</td><td>CC BY 4.0 lisansına uyum, veri setinin tarih ve konumuyla doğru atfı.</td></tr>
+<tr><td>Ev sahipleri ve misafirler</td><td>Dolaylı paydaş (veri öznesi)</td><td>Kişisel verilerin gereksiz yere raporlanmaması; bulguların bireyleri hedef almaması.</td></tr>
+</tbody>
+</table>
+
+<h2>3. Problem tanımı ve iş ihtiyacı</h2>
+<p>Airbnb ilan açıklamaları "merkezi", "sessiz", "tertemiz" gibi vaatler içerir; misafir yorumları ise bu vaatlerin gerçekte nasıl deneyimlendiğine dair kanıt barındırır. Binlerce ilan için bu iki metni elle karşılaştırmak yavaş ve tutarsızdır. Müşterinin ihtiyacı şudur:</p>
+<ul>
+<li>İlan vaatlerinin yorumlarda <b>desteklenip desteklenmediğini, çelişip çelişmediğini veya belirsiz kalıp kalmadığını</b> sistematik ölçmek,</li>
+<li>bu ölçümün platform puanlarıyla ilişkisini <b>kontrol değişkenleri</b> altında incelemek,</li>
+<li>model çıktısının güvenilirliğini <b>otomatik kanıt kontrolü ve insan denetimi</b> ile göstermek,</li>
+<li>sonuçları <b>tekrarlanabilir</b> ve <b>izlenebilir</b> biçimde rapor ve dashboard olarak teslim etmek.</li>
+</ul>
+
+<h2>4. Müşteri gereksinimleri</h2>
+<p class="small">Öncelik MoSCoW yöntemiyle verilmiştir: <b>M</b> = olmazsa olmaz, <b>S</b> = olmalı, <b>C</b> = olabilir. Durum sütunu 7 Kasım 2026 itibarıyla proje çıktılarına ve otomatik test sonuçlarına göre doldurulmuştur.</p>
+<table>
+<thead><tr><th style="width:8%">ID</th><th>Müşteri gereksinimi</th><th style="width:6%">Öncelik</th><th style="width:13%">İlgili FR / NFR</th><th style="width:20%">Durum</th></tr></thead>
+<tbody>
+<tr><td><span class="id">MR-01</span></td><td>Sistem, ilan açıklamasındaki kontrol edilebilir vaatleri çıkarmalı ve her birini misafir yorumlarına göre <i>positive / negative / mixed / insufficient_evidence</i> olarak sınıflandırmalıdır.</td><td>M</td><td><span class="id">FR-05</span>, <span class="id">FR-06</span></td><td><span class="pass">Karşılandı</span> — 7.907 vaat, 1.981 ilan</td></tr>
+<tr><td><span class="id">MR-02</span></td><td>Veri kamuya açık ve belgelenmiş bir kaynaktan (Inside Airbnb, İstanbul) alınmalı; sürüm tarihi, indirme tarihi ve checksum kaydedilmelidir.</td><td>M</td><td><span class="id">FR-01</span>, <span class="id">FR-13</span>, <span class="id">NFR-02</span></td><td><span class="pass">Karşılandı</span> — manifest ve SHA-256 mevcut</td></tr>
+<tr><td><span class="id">MR-03</span></td><td>Analiz uygun ilanlarla sınırlı olmalı: açıklaması dolu ve en az 10 yorumu olan ilanlar.</td><td>M</td><td><span class="id">FR-01</span>, <span class="id">FR-02</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-01</span>…03</td></tr>
+<tr><td><span class="id">MR-04</span></td><td>Sonuçlar tekrarlanabilir olmalı: aynı seed ve ayarlar aynı örneklemi üretmeli; ayarlar saklanmalıdır.</td><td>M</td><td><span class="id">FR-03</span>, <span class="id">FR-08</span>, <span class="id">NFR-02</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-04</span>, <span class="id">TC-05</span>, <span class="id">TC-21</span></td></tr>
+<tr><td><span class="id">MR-05</span></td><td>Her bulgu kaynağına kadar izlenebilir olmalı: alıntı birebir yorumda bulunmalı ve doğru review ID'ye bağlanmalıdır.</td><td>M</td><td><span class="id">FR-07</span>, <span class="id">FR-08</span>, <span class="id">NFR-03</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-10</span>…13</td></tr>
+<tr><td><span class="id">MR-06</span></td><td>Yorumlarda bir konudan söz edilmemesi başarısızlık sayılmamalı; belirsiz durumlar negatif orana katılmamalıdır.</td><td>M</td><td><span class="id">FR-05</span>, <span class="id">FR-10</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-14</span>, <span class="id">TC-15</span></td></tr>
+<tr><td><span class="id">MR-07</span></td><td>Platform puanı modele verilmemeli (sızıntı olmamalı); puan ilişkisi sonradan istatistiksel olarak incelenmelidir.</td><td>M</td><td><span class="id">FR-11</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-18</span></td></tr>
+<tr><td><span class="id">MR-08</span></td><td>Model çıktısının kalitesi insan denetimiyle, en az 100 ilanlık örneklemde ve ayrı kalite boyutlarıyla raporlanmalıdır.</td><td>M</td><td><span class="id">FR-12</span></td><td><span class="warn">Kısmen</span> — 100/100 tamam; ikinci kodlayıcı ve kappa yok</td></tr>
+<tr><td><span class="id">MR-09</span></td><td>Puan ilişkisi oda tipi, mülk tipi, mahalle ve yorum sayısı kontrol edilerek, sağlam (robust) standart hatalarla analiz edilmelidir.</td><td>M</td><td><span class="id">FR-15</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-24</span>…26</td></tr>
+<tr><td><span class="id">MR-10</span></td><td>Analiz en az 1.000 ilanı kapsamalıdır.</td><td>S</td><td><span class="id">FR-03</span>, <span class="id">NFR-05</span></td><td><span class="pass">Karşılandı</span> — 2.000 ilan</td></tr>
+<tr><td><span class="id">MR-11</span></td><td>Uzun model çalıştırmaları kesintiye dayanıklı olmalı; yarıda kalan iş checkpoint'ten devam etmelidir.</td><td>S</td><td><span class="id">FR-09</span>, <span class="id">NFR-05</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-16</span></td></tr>
+<tr><td><span class="id">MR-12</span></td><td>Sonuçlar filtrelenebilir, etkileşimli bir dashboard ile sunulmalı; metriklerin formül ve paydaları gösterilmelidir.</td><td>S</td><td><span class="id">FR-14</span>, <span class="id">NFR-06</span></td><td><span class="pass">Karşılandı</span> — <span class="id">TC-27</span></td></tr>
+<tr><td><span class="id">MR-13</span></td><td>Raporlar örneklem, payda, filtre ve sınırlılıkları açıkça belirtmeli; bulgular nedensellik olarak sunulmamalıdır.</td><td>M</td><td><span class="id">FR-13</span></td><td><span class="pass">Karşılandı</span> — 01 ve 08 raporları</td></tr>
+<tr><td><span class="id">MR-14</span></td><td>Model yerel çalışmalı (LM Studio); veri üçüncü taraf bir API'ye gönderilmemeli, gizli anahtarlar ve gereksiz kişisel veriler raporlanmamalıdır.</td><td>S</td><td><span class="id">NFR-04</span></td><td><span class="pass">Karşılandı</span> — yerel API (localhost)</td></tr>
+<tr><td><span class="id">MR-15</span></td><td>Teslim; gereksinim, use case, kabul kriteri ve test belgelerini içermeli, testler tekrar çalıştırılabilir olmalıdır.</td><td>S</td><td><span class="id">FR-13</span></td><td><span class="pass">Karşılandı</span> — <code>tests/</code>, 29/29 geçti</td></tr>
+</tbody>
+</table>
+
+<h2>5. Kısıtlar ve varsayımlar</h2>
+<ul>
+<li><b>Donanım/maliyet:</b> Model yerel bilgisayarda çalışır; bu nedenle küçük bir model (Qwen 3.5 4B) ve ilan başına en fazla 5 yorum / 4 vaat sınırı seçilmiştir (ortalama ~12 sn/ilan).</li>
+<li><b>Veri:</b> Inside Airbnb İstanbul, 25 Eylül 2026 sürümü (indirme: 29 Ekim 2026). Ham dosyalar lisans ve boyut nedeniyle depoya konmaz; URL ve SHA-256 manifestte tutulur.</li>
+<li><b>Yöntem:</b> Çalışma gözlemseldir; sonuçlar ilişki gösterir, nedensellik göstermez.</li>
+<li><b>Varsayım:</b> Seçilen 5 yorum, ilanın vaatlerini değerlendirmek için yeterli kanıt içerebilir; içermediğinde etiket <i>insufficient_evidence</i> olur.</li>
+</ul>
+
+<h2>6. Kapsam dışı</h2>
+<ul>
+<li>Tüm yorum evreninin ve ilanın bütün vaatlerinin eksiksiz envanteri.</li>
+<li>Fiyat, ilan yaşı, sezon ve misafir özelliklerinin kontrolü.</li>
+<li>Gerçek zamanlı veri çekme, canlı sistem veya Airbnb platformuna entegrasyon.</li>
+<li>Bireysel ev sahibi veya misafir hakkında değerlendirme yapılması.</li>
+</ul>
+
+<h2>7. Başarı ölçütleri</h2>
+<table>
+<thead><tr><th>Ölçüt</th><th style="width:22%">Hedef</th><th style="width:28%">Gerçekleşen</th></tr></thead>
+<tbody>
+<tr><td>Şema-geçerli tamamlanmış model yanıtı (ilk set)</td><td>≥ %98</td><td><span class="pass">1.000/1.000 (düzeltme sonrası)</span></td></tr>
+<tr><td>Analiz edilebilir ilan (iki set)</td><td>≥ 1.000</td><td><span class="pass">1.981 / 2.000</span></td></tr>
+<tr><td>Otomatik kanıt kontrolünden geçen vaat</td><td>Raporlanmalı</td><td>%88,95</td></tr>
+<tr><td>İnsan denetimi</td><td>100 ilan, 3 boyut</td><td><span class="pass">100/100</span></td></tr>
+<tr><td>Kodlayıcılar arası uyum (Cohen kappa)</td><td>Raporlanmalı</td><td><span class="warn">Henüz yok</span></td></tr>
+<tr><td>Otomatik testler</td><td>Tümü geçmeli</td><td><span class="pass">29/29 geçti</span></td></tr>
+</tbody>
+</table>
+
+<h2>8. İzlenebilirlik (MR → FR → AC → TC)</h2>
+<table class="small">
+<thead><tr><th style="width:10%">MR</th><th style="width:22%">FR / NFR</th><th style="width:28%">Kabul kriteri</th><th>Test senaryosu</th></tr></thead>
+<tbody>
+<tr><td><span class="id">MR-01</span></td><td><span class="id">FR-05</span>, <span class="id">FR-06</span></td><td><span class="id">AC-05</span>, <span class="id">AC-06</span></td><td><span class="id">TC-07</span>, <span class="id">TC-08</span>, <span class="id">TC-09</span>, <span class="id">TC-22</span></td></tr>
+<tr><td><span class="id">MR-02</span></td><td><span class="id">FR-01</span>, <span class="id">FR-13</span>, <span class="id">NFR-02</span></td><td><span class="id">AC-01</span>, <span class="id">AC-13</span></td><td><span class="id">TC-01</span>, <span class="id">TC-02</span></td></tr>
+<tr><td><span class="id">MR-03</span></td><td><span class="id">FR-01</span>, <span class="id">FR-02</span></td><td><span class="id">AC-01</span></td><td><span class="id">TC-01</span>, <span class="id">TC-02</span>, <span class="id">TC-03</span></td></tr>
+<tr><td><span class="id">MR-04</span></td><td><span class="id">FR-03</span>, <span class="id">FR-08</span></td><td><span class="id">AC-02</span>, <span class="id">AC-03</span></td><td><span class="id">TC-04</span>, <span class="id">TC-05</span>, <span class="id">TC-21</span></td></tr>
+<tr><td><span class="id">MR-05</span></td><td><span class="id">FR-07</span>, <span class="id">FR-08</span></td><td><span class="id">AC-07</span>, <span class="id">AC-08</span></td><td><span class="id">TC-10</span>, <span class="id">TC-11</span>, <span class="id">TC-12</span>, <span class="id">TC-13</span></td></tr>
+<tr><td><span class="id">MR-06</span></td><td><span class="id">FR-05</span>, <span class="id">FR-10</span></td><td><span class="id">AC-11</span></td><td><span class="id">TC-14</span>, <span class="id">TC-15</span></td></tr>
+<tr><td><span class="id">MR-07</span></td><td><span class="id">FR-11</span></td><td><span class="id">AC-12</span></td><td><span class="id">TC-18</span></td></tr>
+<tr><td><span class="id">MR-08</span></td><td><span class="id">FR-12</span></td><td><span class="id">AC-14</span></td><td><span class="id">TC-20</span></td></tr>
+<tr><td><span class="id">MR-09</span></td><td><span class="id">FR-15</span></td><td><span class="id">AC-17</span>, <span class="id">AC-18</span>, <span class="id">AC-19</span>, <span class="id">AC-20</span></td><td><span class="id">TC-19</span>, <span class="id">TC-24</span>, <span class="id">TC-25</span>, <span class="id">TC-26</span></td></tr>
+<tr><td><span class="id">MR-10</span></td><td><span class="id">FR-03</span></td><td><span class="id">AC-03</span>, <span class="id">AC-15</span></td><td><span class="id">TC-21</span>, <span class="id">TC-28</span></td></tr>
+<tr><td><span class="id">MR-11</span></td><td><span class="id">FR-09</span></td><td><span class="id">AC-09</span></td><td><span class="id">TC-16</span></td></tr>
+<tr><td><span class="id">MR-12</span></td><td><span class="id">FR-14</span>, <span class="id">NFR-06</span></td><td><span class="id">AC-16</span></td><td><span class="id">TC-27</span></td></tr>
+<tr><td><span class="id">MR-13</span></td><td><span class="id">FR-13</span></td><td><span class="id">AC-13</span>, <span class="id">AC-15</span></td><td><span class="id">TC-28</span> (rapor kontrolü)</td></tr>
+<tr><td><span class="id">MR-14</span></td><td><span class="id">NFR-04</span></td><td>—</td><td>Kod incelemesi: API adresi <code>localhost</code></td></tr>
+<tr><td><span class="id">MR-15</span></td><td><span class="id">FR-13</span></td><td>—</td><td>Test paketi: <code>python -m pytest tests -v</code></td></tr>
+</tbody>
+</table>
+
+<h2>9. Onay</h2>
+<table class="sign">
+<thead><tr><th style="width:30%">Rol</th><th>Ad Soyad</th><th style="width:20%">Tarih</th><th style="width:20%">İmza</th></tr></thead>
+<tbody>
+<tr><td>Müşteri / ders yürütücüsü</td><td></td><td></td><td></td></tr>
+<tr><td>Proje ekibi temsilcisi</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+</body>
+</html>

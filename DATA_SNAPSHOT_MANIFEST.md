@@ -29,7 +29,7 @@ Ekip, dosyaları 29 Ekim 2026 tarihinde indirdiğini bildirmiştir. Inside Airbn
 
 ## SHA-256 bütünlük doğrulaması
 
-Ham `.csv.gz` dosyaları dokümantasyon paketine eklenmemiştir. Bu nedenle hash değerleri bu teslim sırasında hesaplanamamıştır. Dosyalar ekip bilgisayarında saklanıyorsa aşağıdaki komutlarla hash alınmalı ve çıktılar bu manifestin sonuna eklenmelidir:
+Ham `.csv.gz` dosyaları depoya eklenmemiştir (boyut ve lisans nedeniyle). SHA-256 değerleri ekip bilgisayarındaki orijinal dosyalardan aşağıdaki komutlarla hesaplanmıştır. Veriyi yeniden indiren kişi aynı komutla hash alıp bu değerlerle karşılaştırmalıdır; farklıysa Inside Airbnb dosyası güncellenmiş demektir.
 
 ```powershell
 Get-FileHash .\listings.csv.gz -Algorithm SHA256
@@ -38,8 +38,8 @@ Get-FileHash .\reviews.csv.gz -Algorithm SHA256
 
 | Dosya | SHA-256 |
 |---|---|
-| `listings.csv.gz` | Henüz hesaplanmadı – orijinal dosya yerel ortamda gerekli |
-| `reviews.csv.gz` | Henüz hesaplanmadı – orijinal dosya yerel ortamda gerekli |
+| `listings.csv.gz` | `31F2E0429015E9111E06360F0124E2B4C6B1F24AC0D1B702290F4572E4BB8D21` |
+| `reviews.csv.gz` | `E66D7B1F3459067C2ADB529D184CA66EDE22420441373D072270989230B2EFA3` |
 
 ## Atıf ve kullanım
 
@@ -55,10 +55,3 @@ Inside Airbnb akademik yayınlarda veri sağlayıcısının, lokasyonun, veri to
 - Inside Airbnb – Data Policies: https://insideairbnb.com/data-policies/
 - İstanbul 25 Eylül 2026 listings: https://data.insideairbnb.com/turkey/marmara/istanbul/2026-09-25/data/listings.csv.gz
 - İstanbul 25 Eylül 2026 reviews: https://data.insideairbnb.com/turkey/marmara/istanbul/2026-09-25/data/reviews.csv.gz
-
-## SHA-256 Checksums
-
-| File | SHA-256 |
-|---|---|
-| listings.csv.gz | 31F2E0429015E9111E06360F0124E2B4C6B1F24AC0D1B702290F4572E4BB8D21 |
-| reviews.csv.gz | E66D7B1F3459067C2ADB529D184CA66EDE22420441373D072270989230B2EFA3 |
